@@ -201,6 +201,11 @@ with col2:
                 top_confidence = float(predictions[top_class_idx])
                 conf_pct = top_confidence * 100
                 
+                if top_confidence < 0.40:
+                    st.error("🤔 Couldn't confidently identify a plant leaf.")
+                    st.info("Please upload a clear, close-up photo of a single leaf.")
+                    st.stop()
+                
                 parts = top_class.split('___')
                 plant_name = parts[0].replace('_', ' ')
                 disease_name = parts[1].replace('_', ' ') if len(parts) > 1 else ""
